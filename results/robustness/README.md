@@ -50,3 +50,6 @@ TrashNet split group-aware (`src/trashnet_split.py`): 50 % external test (1,266 
 
 Most frequent CNN confusions (true → predicted, count): General waste → Paper (6), General waste → Metal (5), Plastic → Metal (4), Plastic → Glass (4), Plastic → Paper (3), Paper → Cardboard (3)
 
+
+
+MobileNetV2 – Commons + TrashNet (554 pool images, seed 42): Commons test 78.8 %, TrashNet test 84.9 % (macro F1 82.4 %), vs 81.7 % / 59.5 % when trained on Commons only. Source: `results/extra/cnn_seed42_mix100_test.json`.

@@ -152,7 +152,10 @@ Full tables: [`results/robustness/README.md`](results/robustness/README.md) (`sr
 * **CNN seeds.** MobileNetV2 retrained with 3 seeds (42, 1, 2; `src/cnn_runs.py`): test accuracy 81.7 / 78.8 / 79.5 %,
   **80.0 % ± 1.5** (macro F1 77.9 % ± 1.8), still the best model (`results/extra/cnn_seed*_test.json`).
 
-Not done yet (CPU time): retraining MobileNetV2 on the Commons + TrashNet mix, and the paper learning curve in `robustness.py`.
+* **CNN on the mixed data.** MobileNetV2 trained on Commons + the same 554 TrashNet pool images (`cnn_runs.py --mix 100`):
+  TrashNet test **59.5 % → 84.9 %** (macro F1 82.4 %), Commons test 81.7 → 78.8 % (`results/extra/cnn_seed42_mix100_test.json`).
+
+Not done yet (CPU time): the paper learning curve in `robustness.py`.
 
 ## 5. How to run
 

@@ -1,0 +1,10 @@
+{
+ "tag": "seed42_mix100",
+ "n_test": 278,
+ "best_val": 0.8552631578947368,
+ "test_acc": 0.7877697841726619,
+ "test_macro_f1": 0.7656716293826292,
+ "n_trashnet_test": 1266,
+ "trashnet_acc": 0.84913112164297,
+ "trashnet_macro_f1": 0.8236471734337019
+}
