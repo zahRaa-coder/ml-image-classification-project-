@@ -74,6 +74,12 @@ def main():
         for x, y in DataLoader(ImageDataset(dte, eval_tf), 64, num_workers=3):
             ps += model(x).argmax(1).tolist(); ys += y.tolist()
     res = dict(tag=tag, n_test=len(ys), best_val=best[0], test_acc=accuracy_score(ys, ps), test_macro_f1=f1_score(ys, ps, average="macro"))
+    if a.mix:  # also evaluate on the held-out TrashNet test split (never trained on)
+        dtn = trashnet("test"); yt, pt = [], []
+        with torch.no_grad():
+            for x, y in DataLoader(ImageDataset(dtn, eval_tf), 64, num_workers=3):
+                pt += model(x).argmax(1).tolist(); yt += y.tolist()
+        res.update(n_trashnet_test=len(yt), trashnet_acc=accuracy_score(yt, pt), trashnet_macro_f1=f1_score(yt, pt, average="macro"))
     json.dump(res, open(OUT_R / f"cnn_{tag}_test.json", "w"), indent=1); print(res, flush=True)
     print(tag, "best val", best[0])
 
