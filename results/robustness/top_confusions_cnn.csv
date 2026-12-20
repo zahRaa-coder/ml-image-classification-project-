@@ -1,0 +1,7 @@
+count,true,predicted
+6,General waste,Paper
+5,General waste,Metal
+4,Plastic,Metal
+4,Plastic,Glass
+3,Plastic,Paper
+3,Paper,Cardboard

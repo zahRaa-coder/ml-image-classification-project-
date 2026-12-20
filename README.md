@@ -132,6 +132,26 @@ much harder than with studio photos; this is listed as a limitation.
 | trash     |     196 |    42 |     42 |
 | total     |    1303 |   279 |    279 |
 
+## 4b. Robustness experiments (feedback round)
+
+Full tables: [`results/robustness/README.md`](results/robustness/README.md) (`src/robustness.py`). Test set = 278 images
+(1 test image was deleted from Wikimedia Commons since collection).
+
+* **Tuned tree baselines.** Random search on the validation set (5 RF + 5 XGBoost configurations).
+  Tuning helps only a little: RF 42.6 → 44.2 %, XGBoost stays at 49.0 % test accuracy. The 30+ point gap to the CNN
+  is a **feature** problem, not a tuning problem: the *same* XGBoost on CNN features (hybrid) reaches 79.0 %.
+* **Seeds + 95 % CIs.** 3 seeds for every tree / hybrid model (std ≤ 1.5 points) and 2,000-sample bootstrap CIs:
+  MobileNetV2 81.7 % [77.0–86.0], Hybrid 79.0 % [73.7–83.5], XGBoost 49.0 % [43.5–55.4], RF 44.2 % [37.4–49.3].
+  The CNN and hybrid CIs overlap; both are clearly better than the handcrafted-feature trees.
+* **Domain shift.** TrashNet was split group-aware (`src/trashnet_split.py`) into a 1,266-image external test part and
+  a training pool. Adding 554 TrashNet pool images to training raises TrashNet accuracy of the hybrid from
+  **59.5 % → 77.3 %** (XGBoost 29.7 → 56.2 %) while Commons test accuracy stays the same (78.8 → 78.4 %).
+* **Per-class errors.** Paper (130 training images) and general waste are the weakest classes
+  (CNN F1 67.7 % and 69.3 %, wide CIs). Most frequent confusions: general waste → paper / metal and plastic → metal / glass.
+
+Not done yet (CPU time): retraining MobileNetV2 with several seeds and on the Commons + TrashNet mix
+(`src/cnn_runs.py` is ready for it), and the paper learning curve in `robustness.py`.
+
 ## 5. How to run
 
 Requirements: Python 3.10+, ~3 GB disk, CPU is enough (no GPU needed).

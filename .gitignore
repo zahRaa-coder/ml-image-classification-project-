@@ -9,3 +9,4 @@ models/*.npz
 __pycache__/
 *.log
 .venv/
+models/robustness_features.npz
