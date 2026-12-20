@@ -1,0 +1,6 @@
+{
+ "tag": "seed42_original",
+ "n_test": 278,
+ "test_acc": 0.8165467625899281,
+ "test_macro_f1": 0.7990697145805213
+}

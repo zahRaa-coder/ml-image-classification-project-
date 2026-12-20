@@ -13,7 +13,7 @@ All 10 tried configurations: `tuning.csv`.
 
 ## 2. Seeds and 95% confidence intervals (test set)
 
-Tree / hybrid models: 3 seeds (0, 1, 2), mean ± std. CI: 2,000 bootstrap resamples of the test set (seed-0 model). MobileNetV2: the trained model (seed 42), bootstrap CI only.
+Tree / hybrid models: 3 seeds (0, 1, 2), mean ± std. CI: 2,000 bootstrap resamples of the test set (seed-0 model). MobileNetV2: CI from the trained model (seed 42); 3-seed row from `src/cnn_runs.py` (81.7 / 78.8 / 79.5 %).
 
 | model | accuracy (mean ± std) | 95% CI accuracy | macro-F1 (mean ± std) |
 |---|---|---|---|
@@ -23,6 +23,7 @@ Tree / hybrid models: 3 seeds (0, 1, 2), mean ± std. CI: 2,000 bootstrap resamp
 | XGBoost – tuned | 49.0% ± 0.4 | 43.5% – 55.4% | 47.9% ± 0.5 |
 | Hybrid (CNN features + XGBoost) | 79.0% ± 0.6 | 73.7% – 83.5% | 76.9% ± 0.6 |
 | MobileNetV2 (fine-tuned CNN) | 81.7% | 77.0% – 86.0% | 79.9% |
+| MobileNetV2 – 3 seeds (42, 1, 2) | 80.0% ± 1.5 | – | 77.9% ± 1.8 |
 
 ## 3. Domain shift: adding TrashNet images to training
 

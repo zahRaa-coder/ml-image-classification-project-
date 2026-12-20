@@ -149,8 +149,10 @@ Full tables: [`results/robustness/README.md`](results/robustness/README.md) (`sr
 * **Per-class errors.** Paper (130 training images) and general waste are the weakest classes
   (CNN F1 67.7 % and 69.3 %, wide CIs). Most frequent confusions: general waste → paper / metal and plastic → metal / glass.
 
-Not done yet (CPU time): retraining MobileNetV2 with several seeds and on the Commons + TrashNet mix
-(`src/cnn_runs.py` is ready for it), and the paper learning curve in `robustness.py`.
+* **CNN seeds.** MobileNetV2 retrained with 3 seeds (42, 1, 2; `src/cnn_runs.py`): test accuracy 81.7 / 78.8 / 79.5 %,
+  **80.0 % ± 1.5** (macro F1 77.9 % ± 1.8), still the best model (`results/extra/cnn_seed*_test.json`).
+
+Not done yet (CPU time): retraining MobileNetV2 on the Commons + TrashNet mix, and the paper learning curve in `robustness.py`.
 
 ## 5. How to run
 

@@ -66,6 +66,15 @@ def main():
     fit(EPOCHS_FT, torch.optim.AdamW([{"params": model.features[-5:].parameters(), "lr": 2e-4},
                                       {"params": model.classifier.parameters(), "lr": 5e-4}], weight_decay=1e-4), "finetune")
     json.dump(hist, open(OUT_R / f"cnn_{tag}_history.json", "w"), indent=1)
+    # test-set evaluation of the best-on-validation checkpoint
+    from sklearn.metrics import accuracy_score, f1_score
+    model.load_state_dict(torch.load(OUT_M / f"cnn_{tag}.pt")); model.eval()
+    dte = exists(load_split("test")); ys, ps = [], []
+    with torch.no_grad():
+        for x, y in DataLoader(ImageDataset(dte, eval_tf), 64, num_workers=3):
+            ps += model(x).argmax(1).tolist(); ys += y.tolist()
+    res = dict(tag=tag, n_test=len(ys), best_val=best[0], test_acc=accuracy_score(ys, ps), test_macro_f1=f1_score(ys, ps, average="macro"))
+    json.dump(res, open(OUT_R / f"cnn_{tag}_test.json", "w"), indent=1); print(res, flush=True)
     print(tag, "best val", best[0])
 
 
